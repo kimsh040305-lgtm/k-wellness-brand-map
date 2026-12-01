@@ -1,4 +1,4 @@
-"""웰니스 브랜드들은 누구를 잡고, 무엇으로 성장했나?
+"""같은 운동복 시장에서, 6개 웰니스 브랜드는 어떻게 다른가?
 
 한국 웰니스·애슬레저 브랜드 6개(본투윈, 젝시믹스, 안다르, 뮬라웨어, HDEX, 압도)를
 네이버 검색 데이터, 무신사 상품 가격, 공시·기사 매출, 뉴스 이벤트, 국민생활체육조사로 비교하는
@@ -239,6 +239,9 @@ h3 {{ letter-spacing: -.01em; color: {NAVY}; }}
 .insight {{ border-left-color: #000 !important; }}
 .pimg, .pimg-lg {{ border-radius: 0 !important; }}
 .pulse {{ display: none; }}
+.tabq {{ display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; border-top: 2px solid #000; border-bottom: 1px solid #e5e5e5; padding: 10px 0; margin: .2rem 0 1rem; font-size: .95rem; color: #000; }}
+.tabq span {{ font-size: .72rem; font-weight: 700; color: #fff; background: #000; padding: 2px 6px; white-space: nowrap; }}
+.tabq b {{ margin-right: 8px; }}
 @media (max-width: 600px) {{ .cards {{ grid-template-columns: 1fr 1fr !important; }} .card .logo {{ height: 72px !important; }} .card {{ border-bottom: 1px solid #f0f0f0 !important; }} }}
 .arch {{ padding: 0 !important; }}
 .arch h5 {{ background: #000; color: #fff !important; padding: 11px 16px; font-size: .98rem !important; }}
@@ -370,7 +373,7 @@ st.markdown(
 <div class="mbar"><b>K-WELLNESS BRAND MAP</b><span class="right">2016–2026 · 6 BRANDS</span></div>
 <div class="hero topbar">
   <h1>대한민국 웰니스 브랜드 6 심층 비교</h1>
-  <p><b style="color:#000">누구를 잡고, 무엇으로 성장했으며, 다음은 어디로 가나?</b> 애슬레저·짐웨어 브랜드 6개를 공개 데이터로 비교하고, 한국의 운동 변화와 엮어 다음 기회를 짚었어요.</p>
+  <p><b style="color:#000">같은 운동복 시장에서, 6개 브랜드는 어떻게 다른가?</b> 잡은 고객, 크는 방식, 다음 준비를 공개 데이터로 나란히 놓고 비교했어요.</p>
   <div class="meta-row">
     <span class="chip">검색 <b>네이버 데이터랩</b> · 2016.01–2026.10</span>
     <span class="chip">가격 <b>무신사</b> · {len(pr) if pr is not None else 0}개 상품 · 2026.11.25</span>
@@ -395,16 +398,16 @@ cards = "".join(
 )
 st.markdown(f'<div class="cards">{cards}</div>', unsafe_allow_html=True)
 
-TABS = ["한눈에 보기", "브랜드 스토리", "① 누구를 잡았나", "② 무엇으로 컸나", "③ 다음은 어디로", "브랜드 프로필", "데이터·방법"]
+TABS = ["한눈에 보기", "브랜드 스토리", "① 누구를 잡았나", "② 어떻게 컸나", "③ 다음은 어디로", "브랜드 프로필", "데이터·방법"]
 T = dict(zip(TABS, st.tabs(TABS)))
 
 # ── 한눈에 보기 ────────────────────────────────────────
 with T["한눈에 보기"]:
     st.markdown(
         f'<div class="thesis"><div class="k">한 줄 결론</div>'
-        f'<div class="t">시장의 몸집은 여전히 <b>여성·레깅스 중심 애슬레저</b>가 크지만, 성장의 무게중심은 '
-        f'<b>헬스·러닝을 하는 남성 20대</b>로 옮겨 가고 있어요. 그런데 이 수요를 먼저 잡은 짐웨어 3사의 검색 점유율은 2024년을 정점으로 주춤해요. '
-        f'운동 문화를 가진 다음 브랜드가 들어올 자리가 열려 있다는 뜻이에요.</div></div>',
+        f'<div class="t">같은 운동복 시장이지만 여섯 브랜드는 <b>잡은 고객</b>, <b>크는 방식</b>, <b>다음 준비</b>가 모두 달라요. '
+        f'여성 30대는 안다르·젝시믹스가, 늘어나는 헬스·러닝 남성 20대는 짐웨어 3사가 잡았고, 같은 고객을 노려도 정가(본투윈)와 할인(HDEX)으로 길이 갈려요. '
+        f'그런데 짐웨어 3사의 검색 점유율은 2024년을 정점으로 주춤해, 운동 문화를 가진 다음 브랜드가 들어올 자리가 열려 있어요.</div></div>',
         unsafe_allow_html=True)
 
     sos_now = d["sos"].set_index("month") if d.get("sos") is not None else None
@@ -413,19 +416,19 @@ with T["한눈에 보기"]:
     gym_sos_24 = gsum.loc["2024-01":"2024-12"].mean()
     gym_sos_26 = gsum.loc["2025-11":"2026-10"].mean()
     cols3 = [
-        ("지금", "누가 시장을 쥐고 있나", [
+        ("고객", "잡은 고객이 다르다", [
             ("데이터", f"{female_top:.0f}%", "여성 시장은 2강이 굳혔다", f"여성 검색의 {female_top:.0f}%가 안다르·젝시믹스예요."),
             ("데이터", f"{male_gym:.0f}%", "남성 시장은 아직 열려 있다", f"남성 검색에서 짐웨어 3사가 {male_gym:.0f}%, 20대에선 {young_gym:.0f}%를 가져왔어요."),
         ]),
-        ("왜", "무엇이 성장을 만들었나", [
+        ("성장", "크는 방식이 다르다", [
             ("데이터", f"{psum.loc['본투윈', 'disc']:.0f}% vs {psum.loc['HDEX', 'disc']:.0f}%", "할인율이 포지션을 가른다",
              f"같은 남성 20대를 노려도 본투윈은 정가, HDEX는 할인으로 팔아요(무신사 {len(pr)}개 상품)."),
             ("데이터", f"{n_out_up} / {n_eff}건", "한 방 이벤트는 잘 안 통했다",
-             f"이벤트 {n_eff}건 중 검색을 평소 범위 위로 올린 건 부정 이슈 {n_out_up}건뿐. 대신 모든 브랜드가 5–8월에 정점이에요."),
+             f"이벤트 {n_eff}건 중 검색을 평소 범위 위로 올린 건 {n_out_up}건(오너 리스크 보도, 해외 법인 설립)뿐. 김종국 모델도 범위 끝에 그쳤고, 대신 모든 브랜드가 5–8월에 정점이에요."),
         ]),
-        ("다음", "어디로 가나", [
+        ("다음", "다음 준비가 다르다", [
             ("데이터", f"+{gym.rate_2025 - gym.rate_2024:.1f}%p", "헬스·달리기가 가장 빨리 큰다",
-             f"규칙적으로 운동하는 사람 중 헬스 {gym.rate_2024}→{gym.rate_2025}%, 달리기 {run.rate_2024}→{run.rate_2025}%. 10개 종목 중 가장 큰 증가예요."),
+             f"규칙적으로 운동하는 사람 중 헬스 {gym.rate_2024}→{gym.rate_2025}%, 달리기 {run.rate_2024}→{run.rate_2025}%. 10개 종목 중 가장 큰 증가예요. 이 흐름에 맞는 커뮤니티·하이브리드는 본투윈이, 3040 웰니스는 안다르·젝시믹스가 앞서요(③ 준비도)."),
             ("데이터", f"{gym_sos_24:.0f}% → {gym_sos_26:.0f}%", "그런데 기존 짐웨어는 주춤",
              f"짐웨어 3사의 검색 점유율은 2022년 {gym_sos_22:.0f}%에서 2024년 {gym_sos_24:.0f}%까지 컸다가 최근 {gym_sos_26:.0f}%로 내려왔어요. 늘어난 운동 인구를 잡을 자리가 비어 있어요."),
         ]),
@@ -435,7 +438,7 @@ with T["한눈에 보기"]:
         html = "".join(
             f'<div class="find"><div class="no">{evid(ev)}</div><div class="big">{big}</div><div class="head">{h}</div><div class="body">{body}</div></div>'
             for ev, big, h, body in cards_)
-        pc = {"지금": C_NOW, "왜": C_WHY, "다음": C_NEXT}[k]
+        pc = {"고객": C_NOW, "성장": C_WHY, "다음": C_NEXT}[k]
         col.markdown(f'<div class="phasebox" style="--pc:{pc}"><div class="phase"><span class="dot"></span><div class="pk">{k}</div><div class="pq">{q}</div></div>{html}</div>', unsafe_allow_html=True)
 
     st.write("")
@@ -478,7 +481,7 @@ with T["한눈에 보기"]:
     st.markdown(
         """<div class="uses">
 <div class="use"><div class="who">브랜드 기획·MD</div><div class="q">경쟁사의 고객층과 가격·할인 → <b>① 누구를 잡았나</b>, 브랜드별 대표상품과 성장 공식 → <b>브랜드 스토리</b></div></div>
-<div class="use"><div class="who">마케팅</div><div class="q">검색 점유율, 이벤트 전후 변화, 출시 시즌 → <b>② 무엇으로 컸나</b></div></div>
+<div class="use"><div class="who">마케팅</div><div class="q">검색 점유율, 이벤트 전후 변화, 출시 시즌 → <b>② 어떻게 컸나</b></div></div>
 <div class="use"><div class="who">창업·투자 검토</div><div class="q">운동 참여 변화와 다음 흐름, 브랜드별 준비도 → <b>③ 다음은 어디로</b></div></div>
 </div>""",
         unsafe_allow_html=True,
@@ -504,6 +507,7 @@ def story_html(b):
 
 
 with T["브랜드 스토리"]:
+    st.markdown('<div class="tabq"><span>질문</span><b>여섯 브랜드는 무엇을 파는가?</b><span>답</span>원단 기술, 매일 입는 기본템의 가격, 운동 문화로 갈려요.</div>', unsafe_allow_html=True)
     st.markdown("### 대표상품으로 읽는 세 가지 성장 공식")
     st.markdown('<div class="insight">대표상품을 보면 브랜드가 무엇을 파는지 보여요. 젝시믹스·안다르·뮬라웨어는 <b>원단 기술</b>을, '
                 "HDEX는 <b>매일 입는 기본템의 가격</b>을, 본투윈·압도는 <b>운동하는 사람의 태도와 문화</b>를 팔아요. "
@@ -520,6 +524,7 @@ with T["브랜드 스토리"]:
 
 # ── ① 누구를 잡았나 ──────────────────────────────────
 with T["① 누구를 잡았나"]:
+    st.markdown('<div class="tabq"><span>질문</span><b>여섯 브랜드는 누구를 잡았나?</b><span>답</span>여성 30대(안다르·젝시믹스)와 남성 20대(본투윈·HDEX·압도)로 갈려요.</div>', unsafe_allow_html=True)
     st.markdown("### 같은 시장, 다른 고객")
     st.markdown(f'<div class="insight">여성 검색은 안다르·젝시믹스가 <b>{female_top:.0f}%</b>를 쥔 2강 구도예요. '
                 f'남성 검색은 더 나뉘어 있고, 짐웨어 브랜드(본투윈·HDEX·압도)가 <b>{male_gym:.0f}%</b>까지 올라왔어요. '
@@ -610,8 +615,9 @@ with T["① 누구를 잡았나"]:
         st.caption("2026.11.25 무신사 브랜드 상품 목록(추천순) 상위 17–20개. 뮬라웨어는 무신사 미입점, 압도는 검색 결과가 없어 제외했어요. "
                    "하루치 표본이라 시즌·쿠폰에 따라 달라질 수 있어요.")
 
-# ── ② 무엇으로 컸나 ──────────────────────────────────
-with T["② 무엇으로 컸나"]:
+# ── ② 어떻게 컸나 ──────────────────────────────────
+with T["② 어떻게 컸나"]:
+    st.markdown('<div class="tabq"><span>질문</span><b>여섯 브랜드는 어떻게 컸나?</b><span>답</span>한 방 이벤트보다 매년 돌아오는 운동 시즌과 각자의 가격 정책으로 컸어요.</div>', unsafe_allow_html=True)
     st.markdown("### 검색 점유율(Share of Search)의 변화")
     st.markdown('<div class="insight">검색 점유율은 경쟁사 대비 관심의 몫으로, 마케팅 실무에서 시장 점유율의 선행 지표로 쓰여요. '
                 "2021년까지 안다르·젝시믹스·뮬라웨어 3강이던 시장에 2022년부터 짐웨어 브랜드가 끼어들었고, 뮬라웨어의 몫은 계속 줄었어요.</div>",
@@ -683,7 +689,8 @@ with T["② 무엇으로 컸나"]:
 
     st.markdown("### 어떤 사건이 검색 흐름을 바꿨나")
     st.markdown(f'<div class="insight">브랜드마다 검색은 원래 출렁여요. 그래서 각 이벤트의 변화를 그 브랜드의 <b>평소 변동 범위</b>(회색 띠)와 겹쳐 봤어요. '
-                f"{n_eff}건 중 띠를 벗어난 건 <b>{n_out}건</b>이고, 위로 벗어난 건 안다르의 2021년 오너 리스크 보도 {n_out_up}건뿐이에요. "
+                f"{n_eff}건 중 띠를 벗어난 건 <b>{n_out}건</b>이고, 위로 벗어난 건 안다르의 2021년 오너 리스크 보도와 젝시믹스의 2019년 일본 법인 설립, {n_out_up}건뿐이에요. "
+                "HDEX 김종국 모델 발탁(2022.6)은 +87%로 가장 크게 올랐지만, 브랜드가 매달 빠르게 크던 시기라 평소 범위(+91%까지) 안에 머물렀어요. "
                 "부정 이슈도 검색은 올린다는 점에서, 검색 증가가 곧 좋은 신호는 아니에요.</div>", unsafe_allow_html=True)
     left, right = st.columns([1.5, 1], gap="large")
     with left:
@@ -717,7 +724,7 @@ with T["② 무엇으로 컸나"]:
             g["중앙값"] = g["중앙값"].map(lambda v: f"{v:+.0f}%")
             g["범위이탈"] = g["범위이탈"].astype(int).astype(str) + "건"
             st.dataframe(g, hide_index=True, width="stretch")
-            st.caption("유형마다 1–6건이라 '어떤 유형이 효과적이다'라고 결론 내리기엔 표본이 작아요. 실무에서는 같은 방법을 자사 매출 데이터에 적용해 검증하는 출발점으로 쓸 수 있어요.")
+            st.caption("유형마다 1–7건이라 '어떤 유형이 효과적이다'라고 결론 내리기엔 표본이 작아요. 실무에서는 같은 방법을 자사 매출 데이터에 적용해 검증하는 출발점으로 쓸 수 있어요.")
 
     left, right = st.columns([1, 1], gap="large")
     with left:
@@ -784,6 +791,7 @@ with T["② 무엇으로 컸나"]:
 
 # ── ③ 다음은 어디로 ──────────────────────────────────
 with T["③ 다음은 어디로"]:
+    st.markdown('<div class="tabq"><span>질문</span><b>다음 기회 앞에서 누가 준비돼 있나?</b><span>답</span>커뮤니티·하이브리드는 본투윈, 3040 웰니스는 안다르·젝시믹스가 앞서요.</div>', unsafe_allow_html=True)
     st.markdown("### 한국의 운동은 어떻게 바뀌고 있나")
     if sp is not None:
         spd = sp.sort_values("rate_2025")
@@ -943,7 +951,7 @@ with T["데이터·방법"]:
 | 주간 검색 | 네이버 데이터랩 | 2025.01–2026.10 | 김동현 모델 사례 |
 | 상품 가격 | 무신사 브랜드 상품 목록 | 2026.11.25, {len(pr)}개 상품 | 가격·할인 포지셔닝 |
 | 매출 | 공시 인용 기사, 증권사 리포트 | 2018–2025, 3개 브랜드 | 성장 규모, 검색 지수 검증 |
-| 이벤트 | 언론 기사, 기업정보 | {len(d['events'])}건 (월까지 확인된 {n_eff}건으로 효과 계산) | 무엇으로 컸나 |
+| 이벤트 | 언론 기사, 기업정보 | {len(d['events'])}건 (월까지 확인된 {n_eff}건으로 효과 계산) | 어떻게 컸나 |
 | 운동 참여 | 문체부 국민생활체육조사 | 2019–2025 | 시장 배경 |
 
 **근거 표기**
@@ -953,7 +961,7 @@ with T["데이터·방법"]:
 **검증과 한계**
 - **검색 지수는 상대값이에요.** 실제 검색 횟수가 아니라 조회 안에서 최고값을 100으로 놓은 값이에요. 5개씩 나눠 조회했고, 압도는 HDEX를 공통 기준으로 같은 척도에 옮겼어요.
 - **검색이 매출을 대변하는지 확인했어요.** 매출이 공개된 3개 브랜드의 연평균 검색 지수와 연매출의 상관은 {r_all:.2f}예요. 다만 큰 브랜드는 검색이 줄어도 매출이 유지돼요.
-- **이벤트 효과는 평소 변동과 비교했어요.** 계절성을 걷어낸 뒤 전후 3개월 변화를 구하고, 같은 계산을 모든 달에 해서 얻은 10–90 백분위(평소 범위)를 벗어났는지 봤어요. 인과가 아니라 동반된 변화예요.
+- **이벤트 효과는 평소 변동과 비교했어요.** 계절성을 걷어낸 뒤 전후 3개월 변화를 구하고, 같은 계산을 모든 달에 해서 얻은 10–90 백분위(평소 범위)를 벗어났는지 봤어요. 인과가 아니라 동반된 변화예요. 사건 {len(d['events'])}건 중 {len(d['events']) - n_eff}건은 계산에서 뺐어요: 데이터(2016년~)보다 앞선 창업 3건, 한 시점이 아닌 기간 사건 3건, 날짜를 모르는 압도 2건, 출시 달을 확인하지 못한 젝시믹스 360N 1건.
 - 검색어: 본투윈(본투윈, borntowin) · 젝시믹스(젝시믹스, xexymix) · 안다르(안다르, andar) · 뮬라웨어(뮬라웨어, 뮬라 레깅스) · HDEX(HDEX, 에이치덱스) · 압도(압도 짐웨어·반팔·후드·브랜드). '안다르', '압도'처럼 일반 단어와 겹치는 이름은 다른 뜻의 검색이 섞였을 수 있어요.
 - 고객층은 네이버 검색 이용자 기준이라 무신사·인스타그램 안의 관심은 잡히지 않아요. 가격은 하루치 표본이에요.
 - 로고와 상품 사진은 각 브랜드의 상표·저작물이며, 학습·포트폴리오 목적의 식별 용도로만 사용했어요.
