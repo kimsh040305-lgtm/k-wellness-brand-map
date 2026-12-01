@@ -260,7 +260,7 @@ h3 {{ letter-spacing: -.01em; color: {NAVY}; }}
 def load():
     names = ["monthly_index", "segment_share", "positioning", "kdh_weekly", "events", "revenue",
              "sports", "sports_participation", "products", "seasonality", "event_effects",
-             "baseline", "sos", "validation", "brand_story", "outlook"]
+             "baseline", "sos", "validation", "brand_story", "brand_moves", "musinsa_catalog"]
     return {n: pd.read_csv(DATA / f"{n}.csv") for n in names if (DATA / f"{n}.csv").exists()}
 
 
@@ -373,7 +373,7 @@ st.markdown(
 <div class="mbar"><b>K-WELLNESS BRAND MAP</b><span class="right">2016–2026 · 6 BRANDS</span></div>
 <div class="hero topbar">
   <h1>대한민국 웰니스 브랜드 6 심층 비교</h1>
-  <p><b style="color:#000">같은 운동복 시장에서, 6개 브랜드는 어떻게 다른가?</b> 잡은 고객, 크는 방식, 다음 준비를 공개 데이터로 나란히 놓고 비교했어요.</p>
+  <p><b style="color:#000">같은 운동복 시장에서, 6개 브랜드는 어떻게 다른가?</b> 잡은 고객, 크는 방식, 다음 방향을 공개 데이터로 나란히 놓고 비교했어요.</p>
   <div class="meta-row">
     <span class="chip">검색 <b>네이버 데이터랩</b> · 2016.01–2026.10</span>
     <span class="chip">가격 <b>무신사</b> · {len(pr) if pr is not None else 0}개 상품 · 2026.11.25</span>
@@ -405,9 +405,9 @@ T = dict(zip(TABS, st.tabs(TABS)))
 with T["한눈에 보기"]:
     st.markdown(
         f'<div class="thesis"><div class="k">한 줄 결론</div>'
-        f'<div class="t">같은 운동복 시장이지만 여섯 브랜드는 <b>잡은 고객</b>, <b>크는 방식</b>, <b>다음 준비</b>가 모두 달라요. '
+        f'<div class="t">같은 운동복 시장이지만 여섯 브랜드는 <b>잡은 고객</b>과 <b>크는 방식</b>이 다르고, <b>다음</b>은 같은 곳을 향하지만 무기가 달라요. '
         f'여성 30대는 안다르·젝시믹스가, 늘어나는 헬스·러닝 남성 20대는 짐웨어 3사가 잡았고, 같은 고객을 노려도 정가(본투윈)와 할인(HDEX)으로 길이 갈려요. '
-        f'그런데 짐웨어 3사의 검색 점유율은 2024년을 정점으로 주춤해, 운동 문화를 가진 다음 브랜드가 들어올 자리가 열려 있어요.</div></div>',
+        f'헬스·달리기가 커지자 이제는 모두 러닝과 반대 성별 쪽으로 모이고 있어, 다음 승부는 무엇을 무기로 삼느냐에서 갈려요.</div></div>',
         unsafe_allow_html=True)
 
     sos_now = d["sos"].set_index("month") if d.get("sos") is not None else None
@@ -426,11 +426,11 @@ with T["한눈에 보기"]:
             ("데이터", f"{n_out_up} / {n_eff}건", "한 방 이벤트는 잘 안 통했다",
              f"이벤트 {n_eff}건 중 검색을 평소 범위 위로 올린 건 {n_out_up}건(오너 리스크 보도, 해외 법인 설립)뿐. 김종국 모델도 범위 끝에 그쳤고, 대신 모든 브랜드가 5–8월에 정점이에요."),
         ]),
-        ("다음", "다음 준비가 다르다", [
+        ("다음", "같은 곳으로, 다른 무기로", [
             ("데이터", f"+{gym.rate_2025 - gym.rate_2024:.1f}%p", "헬스·달리기가 가장 빨리 큰다",
-             f"규칙적으로 운동하는 사람 중 헬스 {gym.rate_2024}→{gym.rate_2025}%, 달리기 {run.rate_2024}→{run.rate_2025}%. 10개 종목 중 가장 큰 증가예요. 이 흐름에 맞는 커뮤니티·하이브리드는 본투윈이, 3040 웰니스는 안다르·젝시믹스가 앞서요(③ 준비도)."),
-            ("데이터", f"{gym_sos_24:.0f}% → {gym_sos_26:.0f}%", "그런데 기존 짐웨어는 주춤",
-             f"짐웨어 3사의 검색 점유율은 2022년 {gym_sos_22:.0f}%에서 2024년 {gym_sos_24:.0f}%까지 컸다가 최근 {gym_sos_26:.0f}%로 내려왔어요. 늘어난 운동 인구를 잡을 자리가 비어 있어요."),
+             f"규칙적으로 운동하는 사람 중 헬스 {gym.rate_2024}→{gym.rate_2025}%, 달리기 {run.rate_2024}→{run.rate_2025}%. 10개 종목 중 가장 큰 증가예요."),
+            ("보도", "4개 → 2024년 이후", "모두 러닝과 반대 성별로 모인다",
+             "러닝 라인을 낸 4개 브랜드(젝시믹스 2024.4, 안다르 2024.9, 본투윈 2025.9, HDEX 2026.4)가 모두 달리기 붐 이후에 움직였어요. 무신사 상품도 여성 브랜드는 23–29%가 남성 전용, 짐웨어는 37–41%가 여성 전용이에요."),
         ]),
     ]
     cc = st.columns(3, gap="medium")
@@ -457,7 +457,7 @@ with T["한눈에 보기"]:
         fig.update_xaxes(showgrid=True, gridcolor=GRID, ticksuffix="%", range=[min(yy.min() * 1.35, -10), max(yy.max() * 1.35, 10)])
         chart(fig)
         st.caption("2025.11–2026.10 평균 검색 지수 ÷ 2024.11–2025.10 평균 − 1. 압도는 검색량이 매우 작아 변화율이 크게 흔들려요. "
-                   "6개 중 5개가 줄거나 제자리라, 브랜드 화제성만으로 크던 시기는 지났다고 볼 수 있어요.")
+                   "6개 중 5개가 줄거나 제자리예요. 검색 관심이 줄었다는 뜻이지, 매출이 줄었다는 뜻은 아니에요.")
     with right:
         items = [
             ("강함", "남성 20대 · 헬스/러닝을 겨냥한다",
@@ -482,7 +482,7 @@ with T["한눈에 보기"]:
         """<div class="uses">
 <div class="use"><div class="who">브랜드 기획·MD</div><div class="q">경쟁사의 고객층과 가격·할인 → <b>① 누구를 잡았나</b>, 브랜드별 대표상품과 성장 공식 → <b>브랜드 스토리</b></div></div>
 <div class="use"><div class="who">마케팅</div><div class="q">검색 점유율, 이벤트 전후 변화, 출시 시즌 → <b>② 어떻게 컸나</b></div></div>
-<div class="use"><div class="who">창업·투자 검토</div><div class="q">운동 참여 변화와 다음 흐름, 브랜드별 준비도 → <b>③ 다음은 어디로</b></div></div>
+<div class="use"><div class="who">창업·투자 검토</div><div class="q">운동 참여 변화와 브랜드가 모이는 방향, 브랜드별 무기 → <b>③ 다음은 어디로</b></div></div>
 </div>""",
         unsafe_allow_html=True,
     )
@@ -619,7 +619,7 @@ with T["① 누구를 잡았나"]:
 with T["② 어떻게 컸나"]:
     st.markdown('<div class="tabq"><span>질문</span><b>여섯 브랜드는 어떻게 컸나?</b><span>답</span>한 방 이벤트보다 매년 돌아오는 운동 시즌과 각자의 가격 정책으로 컸어요.</div>', unsafe_allow_html=True)
     st.markdown("### 검색 점유율(Share of Search)의 변화")
-    st.markdown('<div class="insight">검색 점유율은 경쟁사 대비 관심의 몫으로, 마케팅 실무에서 시장 점유율의 선행 지표로 쓰여요. '
+    st.markdown('<div class="insight">검색 점유율은 경쟁사 대비 관심의 몫으로, 마케팅에서 시장 점유율을 가늠하는 보조 지표로 쓰여요(매출 그 자체는 아니에요). '
                 "2021년까지 안다르·젝시믹스·뮬라웨어 3강이던 시장에 2022년부터 짐웨어 브랜드가 끼어들었고, 뮬라웨어의 몫은 계속 줄었어요.</div>",
                 unsafe_allow_html=True)
     left, right = st.columns([1.6, 1], gap="large")
@@ -650,7 +650,10 @@ with T["② 어떻게 컸나"]:
                                          customdata=v.year, hovertemplate=f"{b} %{{customdata}}년<br>검색 %{{x:.1f}} · 매출 %{{y:,.0f}}억<extra></extra>"))
             style(fig, height=340, xtitle="연평균 검색 지수", ytitle="연매출(억 원)", hover="closest")
             chart(fig)
+            _vv = val.sort_values(["brand", "year"]); _g = _vv.groupby("brand")
+            r_yoy = _g["search"].pct_change().corr(_g["revenue_억원"].pct_change())
             st.caption(f"매출이 공개된 3개 브랜드, {len(val)}개 연도. 검색이 높은 해에 매출도 높았어요(상관 {r_all:.2f}). "
+                       f"하지만 브랜드 안에서 해마다의 증감끼리 보면 상관이 {r_yoy:.2f}로 약해져, 검색이 늘어난 해에 매출이 꼭 는 건 아니에요. "
                        "다만 젝시믹스처럼 커진 브랜드는 검색이 줄어도 매출이 유지돼, 검색은 '관심'이지 '매출' 그 자체는 아니에요.")
 
     st.markdown("### 검색 관심의 흐름과 그 순간의 사건들")
@@ -791,7 +794,7 @@ with T["② 어떻게 컸나"]:
 
 # ── ③ 다음은 어디로 ──────────────────────────────────
 with T["③ 다음은 어디로"]:
-    st.markdown('<div class="tabq"><span>질문</span><b>다음 기회 앞에서 누가 준비돼 있나?</b><span>답</span>커뮤니티·하이브리드는 본투윈, 3040 웰니스는 안다르·젝시믹스가 앞서요.</div>', unsafe_allow_html=True)
+    st.markdown('<div class="tabq"><span>질문</span><b>운동이 바뀔 때 브랜드는 어디로 움직였나?</b><span>답</span>모두 러닝과 반대 성별 쪽으로 모이고 있어요. 차이는 무기예요: 가격·해외(젝시믹스), 일본·러닝(안다르), 할인·매장(HDEX), 문화(본투윈·압도).</div>', unsafe_allow_html=True)
     st.markdown("### 한국의 운동은 어떻게 바뀌고 있나")
     if sp is not None:
         spd = sp.sort_values("rate_2025")
@@ -829,57 +832,206 @@ with T["③ 다음은 어디로"]:
         st.caption("출처: 문화체육관광부 국민생활체육조사(2024·2025), 네이버 데이터랩. 걷기·달리기는 2023년과 분류가 달라 이전 해와 직접 비교하지 않았어요. "
                    "복싱·격투기는 따로 집계되지 않아요. 여성 중심 애슬레저는 2019년 레깅스 열풍 이후 정체, 남성 중심 짐웨어는 2022년부터 자리를 넓히고 있어요.")
 
-    st.markdown("### 다음 네 가지 흐름")
-    st.markdown(f'<div class="insight">{evid("가설")} 아래는 위 데이터와 시장 흐름을 엮은 해석이에요. 검증된 사실이 아니라, '
-                "브랜드가 다음 투자처를 고를 때 점검할 질문으로 읽어 주세요.</div>", unsafe_allow_html=True)
-    trends = [
-        ("운동이 정체성이 된다", "헬스·달리기 참여가 가장 빨리 늘어남",
-         "오운완 인증, 러닝 크루, 격투기 예능처럼 운동이 '내가 누구인지'를 보여 주는 수단이 됐어요. 옷은 기능품에서 소속의 표시로 바뀌어요.",
-         "본투윈 · 압도", "가성비 기본템 중심 브랜드"),
-        ("하이브리드 트레이닝", "달리기와 근력을 섞은 대회형 운동(하이록스 등)",
-         "헬스장 고객과 러너가 한 경기에서 만나요. 함께 훈련하고 매년 대회에 나가는 구조라, 단발 이벤트가 아닌 반복 접점이 생겨요.",
-         "본투윈 · 압도(커뮤니티), 젝시믹스 · 안다르(여성·혼성 기능복)", "HDEX(경기용 기능 라인 필요)"),
-        ("트레일·아웃도어 러닝", "산과 들을 달리는 장거리 러닝",
-         "핵심은 신발·조끼·방수 재킷 같은 장비라 아웃도어·신발 브랜드가 강해요. 의류 브랜드는 장비 브랜드와의 콜라보로 문화만 가져오는 게 현실적이에요.",
-         "콜라보에 강한 본투윈, 러닝 라인을 가진 젝시믹스", "레깅스 중심 브랜드"),
-        ("3040 웰니스 케어", "저속노화·근감소 예방 같은 '오래 건강하게'",
-         "20대 헬스 고객이 나이 들며 러닝·회복·건강관리로 옮겨 가요. 의류가 보충제·운동 기록 같은 웰니스 서비스와 묶일 여지가 커요.",
-         "젝시믹스 · 안다르(3040 여성 기반)", "20대 남성에만 집중한 브랜드"),
-    ]
-    tc = st.columns(4, gap="small")
-    for col, (name, what, why, win, press) in zip(tc, trends):
-        col.markdown(f'<div class="trend">{evid("가설")}<h5>{name}</h5><div class="what">{what}</div><div class="why">{why}</div>'
-                     f'<dl><dt>유리한 쪽</dt><dd>{win}</dd><dt>압박받는 쪽</dt><dd>{press}</dd></dl></div>', unsafe_allow_html=True)
+    # ── 같은 방향으로 모이는 브랜드 ──
+    raw = pd.read_csv(ROOT / "data" / "search_trend_long.csv")
+    rawb = raw[raw["query"] == "B"].assign(m=lambda x: x.period.str[:7])
+    raw = raw[raw["query"] == "A"].assign(m=lambda x: x.period.str[:7])
 
-    ol = d.get("outlook")
-    if ol is not None:
-        st.markdown("### 브랜드별 준비도")
+    def seg_share(seg, b, a, z):
+        p = raw[raw.segment == seg].pivot_table(index="m", columns="brand", values="ratio")
+        s = p.div(p.sum(axis=1), axis=0) * 100
+        return s.loc[a:z, b].mean()
+
+    def disc(b):
+        return f"할인 중앙값 {psum.loc[b, 'disc']:.0f}%" if b in psum.index else ""
+
+    def b_share(b, a, z):
+        p = rawb[rawb.segment == "전체"].pivot_table(index="m", columns="brand", values="ratio")
+        s = p.div(p.sum(axis=1), axis=0) * 100
+        return s.loc[a:z, b].mean()
+
+    order_b = ["젝시믹스", "안다르", "HDEX", "본투윈", "압도", "뮬라웨어"]
+    C_RUN, C_GEN = C_NEXT, C_WHY
+    CONV = [  # (brand, date, axis, 내용) · 출처는 data/brand_moves.csv, events.csv
+        ("젝시믹스", "2024-04", "러닝", "RX 러닝 라인"),
+        ("안다르", "2024-09", "러닝", "러닝화 '제트플라이'"),
+        ("안다르", "2025-08", "러닝", "고강도 러닝 '런부스트'"),
+        ("안다르", "2026-04", "러닝", "러닝 신제품 15종"),
+        ("본투윈", "2025-09", "러닝", "러닝·트레이닝 라인 'OPEN PACE'"),
+        ("본투윈", "2025-10", "러닝", "알바옵틱스 러닝 굿즈"),
+        ("본투윈", "2026-08", "러닝", "무신사 HYROX·러닝 세션"),
+        ("HDEX", "2026-04", "러닝", "가민 포러너 한정판 번들"),
+        ("HDEX", "2026-09", "러닝", "러닝·트레이닝 '슬로우 포크'"),
+        ("젝시믹스", "2020-05", "성별", "남성 라인 '젝시믹스 맨즈'"),
+        ("안다르", "2020-05", "성별", "첫 남성 라인"),
+        ("안다르", "2024-07", "성별", "맨즈 테니스 라인 강화"),
+        ("HDEX", "2024-06", "성별", "여성 라인 확대 발표"),
+        ("HDEX", "2025-06", "성별", "여성 언더웨어 'HDEX SKIN'"),
+        ("본투윈", "2025-10", "성별", "여성 라인 포함 'OFF THE CLOCK'"),
+        ("본투윈", "2026-04", "성별", "여성 모델 나띠"),
+        ("본투윈", "2026-09", "성별", "남녀 컬렉션 이원화"),
+    ]
+    cv = pd.DataFrame(CONV, columns=["brand", "date", "axis", "what"])
+    n_run_b = cv[cv.axis == "러닝"].brand.nunique()
+
+    st.markdown("### 운동이 바뀌자, 브랜드는 같은 방향으로 모였다")
+    st.markdown(f'<div class="insight">{evid("보도")} 여섯 브랜드의 상품 기록을 <b>러닝</b>과 <b>반대 성별로 넓히기</b> 두 갈래로 나눠 시간 위에 찍었어요. '
+                f"러닝 라인을 낸 {n_run_b}개 브랜드는 모두 달리기 참여가 커진 <b>2024년 이후</b>에 움직였어요. "
+                "반대 성별로 넓히는 움직임은 그보다 이른 2020년, 여성 브랜드의 남성 라인부터 시작해 짐웨어 브랜드의 여성 라인으로 이어졌어요.</div>",
+                unsafe_allow_html=True)
+    fig = go.Figure()
+    fig.add_vrect(x0="2024-01-01", x1="2026-12-31", fillcolor=rgba(C_RUN, 0.07), line_width=0, layer="below")
+    fig.add_annotation(x="2026-12-20", y=1.0, yref="paper", xanchor="right", yanchor="bottom", showarrow=False,
+                       text=f"달리기 참여 {run.rate_2024}→{run.rate_2025}% · 헬스 {gym.rate_2024}→{gym.rate_2025}% (2024→25)",
+                       font=dict(size=11, color=C_RUN))
+    for ax, col_, sym, nm, dd in [("성별", C_GEN, "diamond", "반대 성별로 넓히기", "-05"), ("러닝", C_RUN, "circle", "러닝 라인·활동", "-25")]:
+        e = cv[cv.axis == ax]
+        fig.add_trace(go.Scatter(
+            x=pd.to_datetime(e.date + dd), y=e.brand, mode="markers", name=nm,
+            marker=dict(symbol=sym, size=14, color=col_, line=dict(color=SURFACE, width=2)),
+            customdata=e[["date", "what"]],
+            hovertemplate="<b>%{y}</b> · %{customdata[0]}<br>" + nm + ": %{customdata[1]}<extra></extra>"))
+    for b_, note in [("압도", "러닝·성별 확장 기록 없음 · 팝업과 협업 드롭 중심"), ("뮬라웨어", "기록 없음 · 2025.1 회생 신청")]:
+        fig.add_annotation(x="2020-03-01", y=b_, xanchor="left", showarrow=False, text=note, font=dict(size=11, color=MUTED))
+    style(fig, height=340, hover="closest")
+    fig.update_yaxes(categoryorder="array", categoryarray=order_b[::-1], showgrid=True, gridcolor=GRID)
+    fig.update_xaxes(showgrid=False, dtick="M12", tickformat="%Y", range=["2019-10-01", "2026-12-31"])
+    fig.update_layout(legend=dict(orientation="h", y=1.0, x=0, yanchor="bottom"), margin=dict(t=40))
+    chart(fig)
+    st.caption("출처: 언론 보도·브랜드 발표(데이터·방법 탭의 '브랜드 움직임 원자료'), 문화체육관광부 국민생활체육조사. 점에 마우스를 올리면 내용이 보여요. "
+               "기사로 확인한 첫 시점이라, 실제 출시는 조금 더 이를 수 있어요. 2020년의 성별 확장은 이번 운동 변화보다 먼저 시작된 흐름이에요.")
+
+    # ── 무신사 상품 구성 ──
+    cat = d.get("musinsa_catalog")
+    if cat is not None:
+        cat = cat.dropna(subset=["women_view", "men_view"]).copy()
+        cat["w_only"] = (cat.total - cat.men_view) / cat.total * 100
+        cat["m_only"] = (cat.total - cat.women_view) / cat.total * 100
+        cat["uni"] = 100 - cat.w_only - cat.m_only
+        cat["run_sh"] = cat.running / cat.total * 100
+        cat = cat.sort_values("m_only")
+        st.markdown("### 지금 매대에서도 경계가 흐려졌다")
+        wmin, wmax = cat[cat.brand.isin(["본투윈", "HDEX"])].w_only.agg(["min", "max"])
+        mmin, mmax = cat[cat.brand.isin(["젝시믹스", "안다르"])].m_only.agg(["min", "max"])
+        st.markdown(f'<div class="insight">{evid("데이터")} 무신사에서 브랜드 이름으로 검색되는 상품을 성별 필터로 나눠 셌어요(2026.12.1). '
+                    f"여성 중심 젝시믹스·안다르도 <b>{mmin:.0f}–{mmax:.0f}%</b>가 남성 전용, 남성 중심 본투윈·HDEX도 <b>{wmin:.0f}–{wmax:.0f}%</b>가 여성 전용 상품이에요. "
+                    "고객은 ①에서 본 대로 갈려 있지만, 파는 상품은 이미 서로의 영역으로 넘어가 있어요.</div>", unsafe_allow_html=True)
         left, right = st.columns([1.5, 1], gap="large")
         with left:
-            tr_order = ["정체성·커뮤니티", "하이브리드 트레이닝", "트레일·아웃도어 러닝", "3040 웰니스 케어"]
-            zp = ol.pivot(index="brand", columns="trend", values="score").loc[BRANDS, tr_order]
-            rp = ol.pivot(index="brand", columns="trend", values="reason").loc[BRANDS, tr_order]
-            lab = {0: "낮음", 1: "보통", 2: "높음"}
-            fig = go.Figure(go.Heatmap(
-                z=zp.values, x=tr_order, y=BRANDS, zmin=0, zmax=2, xgap=3, ygap=3, showscale=False,
-                colorscale=[[0, "#f5f5f5"], [0.5, "#cfcfcf"], [1, "#111111"]],
-                text=[[lab[v] for v in row] for row in zp.values], texttemplate="%{text}",
-                textfont=dict(size=12), customdata=rp.values,
-                hovertemplate="<b>%{y}</b> · %{x}<br>%{text}: %{customdata}<extra></extra>",
-            ))
-            style(fig, height=360, hover="closest")
-            fig.update_yaxes(autorange="reversed", showgrid=False)
-            fig.update_xaxes(side="top")
+            st.markdown("**무신사 상품의 성별 구성 (%)**")
+            fig = go.Figure()
+            for k, nm, col_, tc in [("w_only", "여성 전용", "#111111", "#ffffff"), ("uni", "남녀 공용", "#d9d9d9", TEXT), ("m_only", "남성 전용", "#7a7a7a", "#ffffff")]:
+                fig.add_trace(go.Bar(
+                    y=cat.brand, x=cat[k], name=nm, orientation="h",
+                    marker=dict(color=col_, line=dict(color=SURFACE, width=2)),
+                    text=[f"{v:.0f}%" if v >= 7 else "" for v in cat[k]], textposition="inside", insidetextanchor="middle",
+                    textfont=dict(color=tc, size=12),
+                    customdata=cat.total, hovertemplate="%{y} " + nm + " %{x:.0f}% (전체 %{customdata}개)<extra></extra>"))
+            style(fig, height=300, hover="closest")
+            fig.update_layout(barmode="stack", legend=dict(orientation="h", y=1.0, x=0, yanchor="bottom", traceorder="normal"), bargap=0.35)
+            fig.update_xaxes(range=[0, 100], ticksuffix="%", showgrid=False)
             chart(fig)
-            st.caption("판단 기준: 현재 고객층, 보유 상품 라인, 커뮤니티·콜라보 경험(브랜드 스토리 탭의 출처 기준). 칸에 마우스를 올리면 이유가 보여요.")
         with right:
-            st.markdown("**놓치면 안 되는 위험**")
-            st.markdown(
-                f"""<div class="verdict" style="border-top-color:{AMBER}">
-<div class="vi"><b>유행의 수명</b><div class="ev">크로스핏 붐이 꺾였듯 특정 대회형 운동은 짧게 끝날 수 있어요. 한 종목보다 '달리기 + 근력'이라는 넓은 문화에 거는 편이 안전해요.</div></div>
-<div class="vi"><b>오프라인 고정비</b><div class="ev">운동 공간형 매장은 커뮤니티 거점이 되지만, 직접 운영 비용이 뮬라웨어를 무너뜨린 원인이기도 했어요.</div></div>
-<div class="vi"><b>따라 하기 쉬운 강점</b><div class="ev">가성비와 유명인 모델은 쉽게 복제돼요. 김동현 발탁도 검색을 평소 범위 밖으로 움직이지 못했어요.</div></div>
+            st.markdown("**'러닝'으로 함께 검색되는 상품 비중**")
+            rs = cat.sort_values("run_sh")
+            fig = go.Figure(go.Bar(
+                y=rs.brand, x=rs.run_sh, orientation="h",
+                marker=dict(color=[C_RUN if b_ == rs.brand.iloc[-1] else rgba(C_RUN, 0.55) for b_ in rs.brand], line=dict(color=SURFACE, width=2)),
+                text=[f"{v:.0f}% · {int(n)}개" for v, n in zip(rs.run_sh, rs.running)], textposition="outside",
+                textfont=dict(color=TEXT, size=12), hovertemplate="%{y} %{x:.0f}%<extra></extra>"))
+            style(fig, height=300, hover="closest")
+            fig.update_layout(bargap=0.45)
+            fig.update_xaxes(range=[0, rs.run_sh.max() * 1.6], ticksuffix="%", showgrid=False)
+            chart(fig)
+        st.caption("출처: 무신사 검색 결과 수(키워드 = 브랜드명, 2026.12.1). 여성 전용 = 전체 − 남성 필터, 남성 전용 = 전체 − 여성 필터, 공용 = 나머지. "
+                   "러닝 비중 = '브랜드명 러닝' 검색 결과 ÷ 전체로, 태그로 걸린 상품도 섞여 있어 정확한 러닝 라인 수가 아니라 '러닝으로 찾을 수 있는 상품'의 규모예요. "
+                   "압도(상시 판매 13개)와 뮬라웨어(무신사 판매 없음)는 표본이 없어 뺐어요.")
+
+    # ── 같은 방향, 다른 무기 (브랜드 카드) ──
+    st.markdown("### 같은 방향, 다른 무기")
+    st.markdown(f'<div class="insight">{evid("보도")} 움직임 기록과 {evid("데이터")} 가격·검색 몫을 브랜드별로 모았어요. '
+                "같은 곳을 향해도 무엇으로 이기려 하는지는 달라요. 지향점은 기록에서 읽은 해석이에요.</div>", unsafe_allow_html=True)
+    MOVES = [
+        ("젝시믹스", "가격과 해외로 넓게", "종목·나라를 넓히는 확장형",
+         "일본 법인(2019.10) → 남성 라인(2020.5) → 골프 라인(2022.5) → 중국 공급계약·인천공항 면세점(2023.12) → RX 러닝(2024.4) → 인도네시아 1호점(2026.6)",
+         "레깅스 한 종목에서 남성·골프·러닝으로, 한국에서 아시아로 판을 넓혀요. 무신사 상품 2,122개로 6개 중 가장 많아요.",
+         f"{disc('젝시믹스')} · 가성비 쪽",
+         f"남성 검색 몫 {seg_share('남성', '젝시믹스', '2024-01', '2024-12'):.0f}% → {seg_share('남성', '젝시믹스', '2026-04', '2026-10'):.0f}%"),
+        ("안다르", "일본과 러닝에 가장 바쁘게", "남성·러닝·일본을 함께 미는 확장형",
+         "남성 라인(2020.5) → 오사카 팝업(2024.2) → 맨즈 테니스(2024.7) → 러닝화(2024.9) → 이세탄 신주쿠(2025.2) → 해외 월 35억(2025.7) → 런부스트(2025.8) → 미국 브랜드(2025.9) → 러닝 15종(2026.4) → 안다르재팬(2026.6)",
+         "여성 요가복에서 출발해 남성과 러닝으로 넓히고, 해외는 일본을 먼저 공략해요. 러닝으로 검색되는 상품 비중이 4개 중 가장 높아요.",
+         f"{disc('안다르')} · 정가 쪽",
+         f"남성 {seg_share('남성', '안다르', '2024-01', '2024-12'):.0f}% → {seg_share('남성', '안다르', '2026-04', '2026-10'):.0f}%, "
+         f"여성 {seg_share('여성', '안다르', '2024-01', '2024-12'):.0f}% → {seg_share('여성', '안다르', '2026-04', '2026-10'):.0f}%로 남녀 모두 커짐"),
+        ("HDEX", "할인과 매장으로", "남성 기본템에서 여성·러닝·플래그십으로",
+         "김종국 모델(2022.6) → 더현대 서울(2023.2) → 신세계 강남(2024.3) → 여성 라인 확대(2024.6) → 플래그십 '힘도산'(2024.9) → HDEX SKIN(2025.6) → 홍대 플래그십(2025.12) → 가민 러닝 번들(2026.4) → 슬로우 포크(2026.9)",
+         "유명인과 백화점으로 알린 뒤 여성 라인과 러닝으로 넓히고, 플래그십으로 브랜드 공간을 만들어요. 상품의 41%가 여성 전용이에요.",
+         f"{disc('HDEX')} · 가장 많이 깎는 가성비",
+         f"남성 {seg_share('남성', 'HDEX', '2024-01', '2024-12'):.0f}% → {seg_share('남성', 'HDEX', '2026-04', '2026-10'):.0f}% · 여성 {seg_share('여성', 'HDEX', '2024-01', '2024-12'):.1f}% → {seg_share('여성', 'HDEX', '2026-04', '2026-10'):.1f}%로 여성 쪽 반응은 아직"),
+        ("본투윈", "문화와 커뮤니티로", "격투기 남성 문화에서 러닝·여성으로",
+         "센텀 팝업 2.5억(2024.8) → OPEN PACE 러닝 라인(2025.9) → 매장 3곳(2025.9–12) → 김동현 모델·OFF THE CLOCK(2025.10) → 나띠 모델(2026.4) → HYROX·러닝 세션(2026.8) → 골드짐 콜라보(2026.8) → 남녀 이원화(2026.9)",
+         "옷보다 운동하는 사람의 태도를 팔아요. 러닝도 라인보다 세션·콜라보 같은 경험으로 들어가고, 여성 모델과 컬렉션 분리로 고객을 넓히려 해요.",
+         f"{disc('본투윈')} · 정가 쪽",
+         f"여성 검색 몫 {seg_share('여성', '본투윈', '2024-01', '2024-12'):.1f}% → {seg_share('여성', '본투윈', '2026-04', '2026-10'):.1f}%로 아직 변화 없음 · 이원화는 2026.9라 지켜볼 단계"),
+        ("압도", "창업자 서사와 '사건'으로", "팝업 오픈런과 협업 드롭",
+         "보디빌더 김건우 대표가 부산에서 설립 → 신세계 센텀시티 팝업, 오픈런(2025.3) → LF 리복 한정판·더현대대구 팝업(2025.10) → 블랙컴뱃 무신사 단독 드롭",
+         "상시 매장보다 팝업 오픈런, 큰 브랜드와의 협업처럼 '사건'을 만들어 팬을 모아요. 러닝·성별 확장보다 정체성을 지키는 쪽이에요.",
+         "단독 드롭·팝업 중심 · 무신사 상시 판매 13개",
+         f"짐웨어 3사 안에서의 몫 {b_share('압도', '2024-01', '2024-12'):.1f}% → {b_share('압도', '2026-04', '2026-10'):.1f}%로 약 4배 · 센텀 팝업 달 검색이 전달의 약 3배"),
+        ("뮬라웨어", "매장으로 키우다 멈춤", "확장의 비용을 보여 준 사례",
+         "이하늬 모델(2019.2) → 120억 원 투자(2020.1) → 단독 매장 38곳(2022.8) → 자사몰 월 40억(2022.10) → 완전자본잠식(2023) → 회생 신청(2025.1) → 회생절차 폐지(2026.6)",
+         "새 종목·해외 대신 매장과 모델로 키웠지만, 판관비가 매출의 59–67%에 이르며 멈췄어요. 넓히는 속도보다 버티는 구조가 먼저라는 반례예요.",
+         "자사몰·백화점 단독 매장 중심",
+         f"여성 검색 몫 {seg_share('여성', '뮬라웨어', '2024-01', '2024-12'):.0f}% → {seg_share('여성', '뮬라웨어', '2026-04', '2026-10'):.0f}%"),
+    ]
+    for row in [MOVES[:3], MOVES[3:]]:
+        cols = st.columns(3, gap="medium")
+        for col, (b_, weapon, head, rec, read, price, react) in zip(cols, row):
+            col.markdown(
+                f'<div class="trend" style="border-top:3px solid {COLOR[b_]}">'
+                f'<div class="what" style="color:{COLOR[b_]};font-weight:700">무기 · {weapon}</div>'
+                f'<h5>{b_} · {head}</h5>'
+                f'<dl><dt>{evid("보도")}움직임</dt><dd>{rec}</dd>'
+                f'<dt>해석 · 지향점</dt><dd>{read}</dd>'
+                f'<dt>{evid("데이터")}가격·채널</dt><dd>{price}</dd>'
+                f'<dt>{evid("데이터")}검색 몫 (2024 → 2026.4–10)</dt><dd>{react}</dd></dl></div>',
+                unsafe_allow_html=True)
+        st.write("")
+    st.caption("할인 중앙값은 무신사 상품 기준(2026.11.25). 검색 몫 = 같은 성별 안에서 5개 브랜드(본투윈·젝시믹스·안다르·뮬라웨어·HDEX) 검색 지수 합 대비 그 브랜드의 비중(네이버 데이터랩). 압도는 짐웨어 3사(본투윈·HDEX·압도) 안에서의 비중. "
+               "검색 몫은 관심의 몫이지 매출이 아니고, 움직임의 결과라기보다 같은 시기에 함께 나타난 변화예요. 움직임은 언론 보도 기준이라 기사로 나오지 않은 활동은 빠져 있을 수 있어요.")
+
+    with st.expander("전체 움직임 타임라인 보기 (상품·콜라보·매장·해외·모델)"):
+        ACT_TYPES = ["상품라인", "콜라보", "매장·채널", "해외진출", "모델·마케팅"]
+        evr = pd.concat([d["events"], d["brand_moves"]], ignore_index=True) if d.get("brand_moves") is not None else d["events"].copy()
+        evr = evr.drop_duplicates(subset=["brand", "date", "description"])
+        evr = evr[evr.event_type.isin(ACT_TYPES) & evr.date.astype(str).str.match(r"^\d{4}-\d{2}$")]
+        evr = evr[evr.date >= "2019-01"]
+        fig = go.Figure()
+        for t in ACT_TYPES:
+            e = evr[evr.event_type == t]
+            if e.empty:
+                continue
+            fig.add_trace(go.Scatter(
+                x=pd.to_datetime(e.date + "-15"), y=e.brand, mode="markers", name=t,
+                marker=dict(symbol=EVENT_SYMBOL[t], size=13, color=[COLOR[b_] for b_ in e.brand], line=dict(color=SURFACE, width=1.5)),
+                customdata=e[["date", "description"]],
+                hovertemplate="<b>%{y}</b> · %{customdata[0]}<br>" + t + ": %{customdata[1]}<extra></extra>"))
+        style(fig, height=330, hover="closest")
+        fig.update_yaxes(categoryorder="array", categoryarray=order_b[::-1], showgrid=True, gridcolor=GRID)
+        fig.update_xaxes(showgrid=False, dtick="M12", tickformat="%Y")
+        fig.update_layout(showlegend=False)
+        chart(fig)
+        st.caption(f"점 색 = 브랜드, 점 모양 = 움직임 종류(● 상품라인 · ◆ 콜라보 · ■ 매장 · ⬢ 해외 · ▲ 모델). 월까지 확인된 2019년 이후 기록 {len(evr)}건.")
+
+    # ── 결론 ──
+    st.markdown(
+        f"""<div class="verdict" style="border-top-color:{C_NEXT}"><h4>③ 정리: 모이는 곳은 같고, 이기는 방법은 다르다</h4>
+<div class="lead">위 데이터와 보도를 엮은 해석이에요. 어느 쪽이 이길지는 아직 데이터로 판단할 수 없어, 다음에 볼 숫자를 함께 적었어요.</div>
+<div class="vi"><b>1. 방향은 하나로 모인다</b><div class="ev">헬스·달리기가 가장 빨리 크자, 러닝 라인 {n_run_b}개가 모두 2024년 이후 나왔고 여성·남성 브랜드가 서로의 고객 쪽으로 상품을 넓혔어요.</div></div>
+<div class="vi"><b>2. 차이는 무기에서 난다</b><div class="ev">젝시믹스는 가격과 해외, 안다르는 일본과 러닝, HDEX는 할인과 매장, 본투윈·압도는 문화와 커뮤니티. ②에서 본 정가 대 할인의 차이가 그대로 이어져요.</div></div>
+<div class="vi"><b>3. 다음에 볼 숫자</b><div class="ev">본투윈·HDEX의 여성 검색 몫(남녀 이원화·여성 라인 이후), 안다르의 해외 매출, 러닝으로 검색되는 상품 수의 변화. 뮬라웨어처럼 넓히는 비용을 버틸 수 있는지도 함께 봐야 해요.</div></div>
 </div>""", unsafe_allow_html=True)
+
 
 # ── 브랜드 프로필 ──────────────────────────────────
 with T["브랜드 프로필"]:
@@ -953,23 +1105,33 @@ with T["데이터·방법"]:
 | 매출 | 공시 인용 기사, 증권사 리포트 | 2018–2025, 3개 브랜드 | 성장 규모, 검색 지수 검증 |
 | 이벤트 | 언론 기사, 기업정보 | {len(d['events'])}건 (월까지 확인된 {n_eff}건으로 효과 계산) | 어떻게 컸나 |
 | 운동 참여 | 문체부 국민생활체육조사 | 2019–2025 | 시장 배경 |
+| 브랜드 움직임 | 언론 보도·브랜드 발표 | 2019–2026, {len(d['brand_moves']) if d.get('brand_moves') is not None else 0}건 추가 | 다음은 어디로(러닝·성별 확장) |
+| 상품 구성 | 무신사 검색 결과 수(성별 필터) | 2026.12.1, 4개 브랜드 | 다음은 어디로(성별·러닝 상품 비중) |
 
 **근거 표기**
 - 화면의 꼬리표는 근거의 종류예요. **데이터**는 우리가 모은 수치로 계산한 것, **보도**는 회사 발표·기사 인용, **가설**은 데이터와 시장 흐름을 엮은 해석이에요.
-- '브랜드별 준비도'는 보유 상품 라인·고객층·콜라보 경험을 바탕으로 한 판단(낮음·보통·높음)이에요.
+- ③의 '해석·지향점'과 '정리'는 날짜가 있는 움직임 기록에서 읽은 해석이에요. 어느 브랜드가 이길지에 대한 예측은 하지 않았어요.
 
 **검증과 한계**
 - **검색 지수는 상대값이에요.** 실제 검색 횟수가 아니라 조회 안에서 최고값을 100으로 놓은 값이에요. 5개씩 나눠 조회했고, 압도는 HDEX를 공통 기준으로 같은 척도에 옮겼어요.
-- **검색이 매출을 대변하는지 확인했어요.** 매출이 공개된 3개 브랜드의 연평균 검색 지수와 연매출의 상관은 {r_all:.2f}예요. 다만 큰 브랜드는 검색이 줄어도 매출이 유지돼요.
+- **검색이 매출을 대변하는지 확인했어요.** 매출이 공개된 3개 브랜드의 연평균 검색 지수와 연매출의 상관은 {r_all:.2f}예요. 다만 이는 브랜드 크기 차이가 만든 부분이 크고, 브랜드 안에서 해마다의 증감끼리는 0.33으로 약해요. 그래서 검색은 '관심'의 지표로만 썼어요.
 - **이벤트 효과는 평소 변동과 비교했어요.** 계절성을 걷어낸 뒤 전후 3개월 변화를 구하고, 같은 계산을 모든 달에 해서 얻은 10–90 백분위(평소 범위)를 벗어났는지 봤어요. 인과가 아니라 동반된 변화예요. 사건 {len(d['events'])}건 중 {len(d['events']) - n_eff}건은 계산에서 뺐어요: 데이터(2016년~)보다 앞선 창업 3건, 한 시점이 아닌 기간 사건 3건, 날짜를 모르는 압도 2건, 출시 달을 확인하지 못한 젝시믹스 360N 1건.
 - 검색어: 본투윈(본투윈, borntowin) · 젝시믹스(젝시믹스, xexymix) · 안다르(안다르, andar) · 뮬라웨어(뮬라웨어, 뮬라 레깅스) · HDEX(HDEX, 에이치덱스) · 압도(압도 짐웨어·반팔·후드·브랜드). '안다르', '압도'처럼 일반 단어와 겹치는 이름은 다른 뜻의 검색이 섞였을 수 있어요.
 - 고객층은 네이버 검색 이용자 기준이라 무신사·인스타그램 안의 관심은 잡히지 않아요. 가격은 하루치 표본이에요.
+- **브랜드 움직임은 기사로 확인한 것만** 담았어요. 기사로 못 찾았다고 그 활동이 없다는 뜻은 아니에요. 무신사 상품 수는 검색 결과 수라 태그로 걸린 상품이 섞일 수 있어요. 뮬라웨어는 무신사에서 판매한 적이 없어 상품 구성에서 뺐어요.
 - 로고와 상품 사진은 각 브랜드의 상표·저작물이며, 학습·포트폴리오 목적의 식별 용도로만 사용했어요.
 """
     )
     with st.expander("매출 원자료"):
         st.dataframe(rev, width="stretch", hide_index=True,
                      column_config={"source": st.column_config.LinkColumn("출처")})
+    if d.get("brand_moves") is not None:
+        with st.expander("브랜드 움직임 원자료 (③)"):
+            st.dataframe(d["brand_moves"], width="stretch", hide_index=True,
+                         column_config={"source": st.column_config.LinkColumn("출처")})
+    if d.get("musinsa_catalog") is not None:
+        with st.expander("무신사 상품 구성 원자료 (③)"):
+            st.dataframe(d["musinsa_catalog"], width="stretch", hide_index=True)
     with st.expander("이벤트 원자료"):
         st.dataframe(d["events"][["brand", "date", "event_type", "description", "source"]], width="stretch",
                      hide_index=True, column_config={"source": st.column_config.LinkColumn("출처")})
