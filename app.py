@@ -1025,36 +1025,38 @@ with T["③ 다음은 어디로"]:
 
     # ── 결론 (발표 마무리와 같은 내용, 크게) ──
     st.markdown("""<style>
-.fin { background:#000; color:#fff; padding:40px 40px 36px; margin:28px 0 8px; }
-.fin .ey { color:#0078ff; font-weight:800; font-size:.85rem; letter-spacing:.06em; }
-.fin h3 { color:#fff !important; font-size:2rem; font-weight:800; letter-spacing:-.03em; line-height:1.25; margin:6px 0 8px; padding:0; }
-.fin .lead { color:#9a9a9a; font-size:.92rem; margin-bottom:24px; }
-.fin .g3 { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
-.fin .cd { background:#151515; padding:20px 22px 22px; border-top:3px solid #333; }
-.fin .cd .no { color:#0078ff; font-weight:800; font-size:1.5rem; line-height:1; }
-.fin .cd .tt { color:#fff; font-weight:800; font-size:1.12rem; letter-spacing:-.02em; margin:10px 0 8px; line-height:1.35; }
-.fin .cd .tx { color:#a8a8a8; font-size:.86rem; line-height:1.6; }
-.fin .nx { border-top:3px solid #0078ff; margin-top:34px; padding-top:22px; }
-.fin .nx .tag { color:#0078ff; font-weight:800; font-size:.85rem; letter-spacing:.06em; }
-.fin .nx .tag span { color:#8e8e8e; font-weight:600; margin-left:10px; letter-spacing:0; }
-.fin .nx h4 { color:#fff !important; font-size:1.7rem; font-weight:800; letter-spacing:-.03em; margin:6px 0 18px; padding:0; }
-.fin .fl { display:grid; grid-template-columns:1fr 36px 1fr 48px 1.3fr; align-items:stretch; }
-.fin .bx { background:#151515; padding:18px 22px; }
-.fin .bx .k { color:#9a9a9a; font-size:.8rem; font-weight:700; }
-.fin .bx .v { color:#fff; font-size:1.45rem; font-weight:800; letter-spacing:-.02em; margin-top:2px; }
-.fin .bx .n { color:#9a9a9a; font-size:.9rem; margin-top:4px; }
-.fin .bx .n b { color:#fff; }
-.fin .bx.hy { background:#0078ff; }
-.fin .bx.hy .k, .fin .bx.hy .n { color:rgba(255,255,255,.85); }
-.fin .op { display:flex; align-items:center; justify-content:center; font-size:1.6rem; font-weight:800; color:#8e8e8e; }
+.fin { background:#fff; color:#000; border-top:2px solid #000; padding:22px 0 8px; margin:32px 0 8px; }
+.fin .ey { color:#ff6a00; font-weight:800; font-size:.85rem; letter-spacing:.04em; }
+.fin h3 { color:#000 !important; font-size:1.75rem; font-weight:800; letter-spacing:-.03em; line-height:1.3; margin:4px 0 6px; padding:0; }
+.fin .lead { color:#777; font-size:.9rem; margin-bottom:18px; }
+.fin .g3 { display:grid; grid-template-columns:repeat(3,1fr); gap:0; border-top:1px solid #e5e5e5; border-bottom:1px solid #e5e5e5; }
+.fin .cd { background:#fff; padding:18px 20px 20px; border-right:1px solid #f0f0f0; }
+.fin .cd:last-child { border-right:0; }
+.fin .cd .no { color:#0078ff; font-weight:800; font-size:1.35rem; line-height:1; }
+.fin .cd .tt { color:#000; font-weight:800; font-size:1.05rem; letter-spacing:-.02em; margin:8px 0 6px; line-height:1.35; }
+.fin .cd .tx { color:#555; font-size:.85rem; line-height:1.6; }
+.fin .nx { margin-top:26px; background:#f5f5f5; padding:22px 24px 20px; }
+.fin .nx .tag { color:#0078ff; font-weight:800; font-size:.85rem; letter-spacing:.02em; }
+.fin .nx .tag span { color:#777; font-weight:600; margin-left:10px; letter-spacing:0; }
+.fin .nx h4 { color:#000 !important; font-size:1.45rem; font-weight:800; letter-spacing:-.03em; margin:4px 0 14px; padding:0; }
+.fin .fl { display:grid; grid-template-columns:1fr 32px 1fr 44px 1.3fr; align-items:stretch; }
+.fin .bx { background:#fff; border:1px solid #e5e5e5; padding:14px 18px; }
+.fin .bx .k { color:#777; font-size:.78rem; font-weight:700; }
+.fin .bx .v { color:#000; font-size:1.3rem; font-weight:800; letter-spacing:-.02em; margin-top:2px; }
+.fin .bx .n { color:#777; font-size:.86rem; margin-top:4px; }
+.fin .bx .n b { color:#000; }
+.fin .bx.hy { background:#000; border-color:#000; }
+.fin .bx.hy .k, .fin .bx.hy .n { color:#bbb; }
+.fin .bx.hy .v { color:#fff; }
+.fin .op { display:flex; align-items:center; justify-content:center; font-size:1.4rem; font-weight:800; color:#999; }
 .fin .op.ar { color:#0078ff; }
-.fin .say { color:#e8e8e8; font-size:1.05rem; line-height:1.65; margin-top:18px; letter-spacing:-.01em; }
-.fin .say b { color:#fff; }
-.fin .note { color:#8e8e8e; font-size:.8rem; margin-top:10px; }
+.fin .say { color:#222; font-size:.98rem; line-height:1.65; margin-top:14px; letter-spacing:-.01em; }
+.fin .say b { color:#000; }
+.fin .note { color:#888; font-size:.78rem; margin-top:8px; }
 @media (max-width: 900px) {
-  .fin { padding:28px 20px; }
-  .fin h3 { font-size:1.5rem; }
+  .fin h3 { font-size:1.4rem; }
   .fin .g3 { grid-template-columns:1fr; }
+  .fin .cd { border-right:0; border-bottom:1px solid #f0f0f0; }
   .fin .fl { grid-template-columns:1fr; }
   .fin .op { padding:6px 0; }
   .fin .op.ar { transform:rotate(90deg); }
