@@ -1023,14 +1023,67 @@ with T["③ 다음은 어디로"]:
         chart(fig)
         st.caption(f"점 색 = 브랜드, 점 모양 = 움직임 종류(● 상품라인 · ◆ 콜라보 · ■ 매장 · ⬢ 해외 · ▲ 모델). 월까지 확인된 2019년 이후 기록 {len(evr)}건.")
 
-    # ── 결론 ──
+    # ── 결론 (발표 마무리와 같은 내용, 크게) ──
+    st.markdown("""<style>
+.fin { background:#000; color:#fff; padding:40px 40px 36px; margin:28px 0 8px; }
+.fin .ey { color:#0078ff; font-weight:800; font-size:.85rem; letter-spacing:.06em; }
+.fin h3 { color:#fff !important; font-size:2rem; font-weight:800; letter-spacing:-.03em; line-height:1.25; margin:6px 0 8px; padding:0; }
+.fin .lead { color:#9a9a9a; font-size:.92rem; margin-bottom:24px; }
+.fin .g3 { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.fin .cd { background:#151515; padding:20px 22px 22px; border-top:3px solid #333; }
+.fin .cd .no { color:#0078ff; font-weight:800; font-size:1.5rem; line-height:1; }
+.fin .cd .tt { color:#fff; font-weight:800; font-size:1.12rem; letter-spacing:-.02em; margin:10px 0 8px; line-height:1.35; }
+.fin .cd .tx { color:#a8a8a8; font-size:.86rem; line-height:1.6; }
+.fin .nx { border-top:3px solid #0078ff; margin-top:34px; padding-top:22px; }
+.fin .nx .tag { color:#0078ff; font-weight:800; font-size:.85rem; letter-spacing:.06em; }
+.fin .nx .tag span { color:#8e8e8e; font-weight:600; margin-left:10px; letter-spacing:0; }
+.fin .nx h4 { color:#fff !important; font-size:1.7rem; font-weight:800; letter-spacing:-.03em; margin:6px 0 18px; padding:0; }
+.fin .fl { display:grid; grid-template-columns:1fr 36px 1fr 48px 1.3fr; align-items:stretch; }
+.fin .bx { background:#151515; padding:18px 22px; }
+.fin .bx .k { color:#9a9a9a; font-size:.8rem; font-weight:700; }
+.fin .bx .v { color:#fff; font-size:1.45rem; font-weight:800; letter-spacing:-.02em; margin-top:2px; }
+.fin .bx .n { color:#9a9a9a; font-size:.9rem; margin-top:4px; }
+.fin .bx .n b { color:#fff; }
+.fin .bx.hy { background:#0078ff; }
+.fin .bx.hy .k, .fin .bx.hy .n { color:rgba(255,255,255,.85); }
+.fin .op { display:flex; align-items:center; justify-content:center; font-size:1.6rem; font-weight:800; color:#8e8e8e; }
+.fin .op.ar { color:#0078ff; }
+.fin .say { color:#e8e8e8; font-size:1.05rem; line-height:1.65; margin-top:18px; letter-spacing:-.01em; }
+.fin .say b { color:#fff; }
+.fin .note { color:#8e8e8e; font-size:.8rem; margin-top:10px; }
+@media (max-width: 900px) {
+  .fin { padding:28px 20px; }
+  .fin h3 { font-size:1.5rem; }
+  .fin .g3 { grid-template-columns:1fr; }
+  .fin .fl { grid-template-columns:1fr; }
+  .fin .op { padding:6px 0; }
+  .fin .op.ar { transform:rotate(90deg); }
+  .fin .nx .tag span { display:block; margin:4px 0 0; }
+}
+</style>""", unsafe_allow_html=True)
     st.markdown(
-        f"""<div class="verdict" style="border-top-color:{C_NEXT}"><h4>③ 정리: 브랜드는 사람들이 몰리는 운동을 따라 모인다</h4>
+        f"""<div class="fin">
+<div class="ey">③ 정리</div>
+<h3>브랜드는 사람들이 몰리는 운동을 따라 모인다</h3>
 <div class="lead">위 데이터와 보도를 엮은 정리예요. 어느 브랜드가 이길지는 아직 데이터로 판단할 수 없어, 다음에 볼 숫자를 함께 적었어요.</div>
-<div class="vi"><b>1. 운동이 먼저, 브랜드가 뒤따랐다</b><div class="ev">헬스(14.6→17.5%)와 달리기(4.8→7.7%)가 가장 빨리 컸고, 러닝 라인을 낸 {n_run_b}개 브랜드는 모두 그 뒤인 2024년 이후에 움직였어요. 반대 성별로 넓히는 흐름은 2020년부터 이어진 별개의 흐름이에요.</div></div>
-<div class="vi"><b>2. 같은 곳으로 가도 가격 길은 그대로</b><div class="ev">러닝으로 모인 4개 중 안다르·본투윈은 할인 10%의 정가 쪽, 젝시믹스·HDEX는 32–34% 할인 쪽이에요(무신사 2026.11.25). ②에서 본 차이가 그대로 이어져요.</div></div>
-<div class="vi"><b>3. 다음에 볼 숫자</b><div class="ev">본투윈·HDEX의 여성 검색 몫(남녀 이원화·여성 라인 이후), 안다르의 해외 매출, 러닝으로 검색되는 상품 수의 변화. 뮬라웨어처럼 넓히는 비용을 버틸 수 있는지도 함께 봐야 해요.</div></div>
-<div class="vi"><b>4. 다음 운동: 헬스 + 달리기 → 하이록스 계열 하이브리드</b><div class="ev">웨이트(헬스 14.6→17.5%)와 유산소(달리기 4.8→7.7%)가 둘 중 하나가 아니라 함께 컸어요(문화체육관광부 국민생활체육조사 2024→2025). 그래서 브랜드가 따라갈 다음 운동은 둘을 한 경기에 쓰는 하이록스 계열의 하이브리드일 수 있어요. 본투윈은 이미 무신사와 HYROX·러닝 세션을 열었어요(2026.8). 하이브리드 운동 인구는 이 데이터에 없어서, 이 항목은 확인된 사실이 아니라 해석이에요.</div></div>
+<div class="g3">
+<div class="cd"><div class="no">1</div><div class="tt">운동이 먼저, 브랜드가 뒤따랐다</div><div class="tx">헬스(14.6→17.5%)와 달리기(4.8→7.7%)가 가장 빨리 컸고, 러닝 라인을 낸 {n_run_b}개 브랜드는 모두 그 뒤인 2024년 이후에 움직였어요. 반대 성별로 넓히는 흐름은 2020년부터 이어진 별개의 흐름이에요.</div></div>
+<div class="cd"><div class="no">2</div><div class="tt">같은 곳으로 가도 가격 길은 그대로</div><div class="tx">러닝으로 모인 4개 중 안다르·본투윈은 할인 10%의 정가 쪽, 젝시믹스·HDEX는 32–34% 할인 쪽이에요(무신사 2026.11.25). ②에서 본 차이가 그대로 이어져요.</div></div>
+<div class="cd"><div class="no">3</div><div class="tt">다음에 볼 숫자</div><div class="tx">본투윈·HDEX의 여성 검색 몫(남녀 이원화·여성 라인 이후), 안다르의 해외 매출, 러닝으로 검색되는 상품 수의 변화. 뮬라웨어처럼 넓히는 비용을 버틸 수 있는지도 함께 봐야 해요.</div></div>
+</div>
+<div class="nx">
+<div class="tag">4 · 다음 운동<span>문화체육관광부 국민생활체육조사 2024→2025</span></div>
+<h4>헬스 + 달리기 → 하이록스 계열 하이브리드</h4>
+<div class="fl">
+<div class="bx"><div class="k">웨이트</div><div class="v">헬스</div><div class="n">14.6% → <b>17.5%</b></div></div>
+<div class="op">+</div>
+<div class="bx"><div class="k">유산소</div><div class="v">달리기</div><div class="n">4.8% → <b>7.7%</b></div></div>
+<div class="op ar">→</div>
+<div class="bx hy"><div class="k">둘을 한 경기에 쓰는 다음 운동</div><div class="v">하이록스 계열 하이브리드</div><div class="n">본투윈 · 무신사 HYROX·러닝 세션 (2026.8)</div></div>
+</div>
+<div class="say">웨이트와 유산소가 둘 중 하나가 아니라 <b>함께</b> 컸어요. 그래서 브랜드가 따라갈 다음 운동은 <b>둘을 한 경기에 쓰는 하이록스 계열의 하이브리드</b>일 수 있어요. 본투윈은 이미 무신사와 HYROX·러닝 세션을 열었어요(2026.8).</div>
+<div class="note">하이브리드 운동 인구는 이 데이터에 없어서, 이 항목은 확인된 사실이 아니라 해석이에요.</div>
+</div>
 </div>""", unsafe_allow_html=True)
 
 
